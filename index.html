@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Card Maker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <aside class="panel no-print">
+    <h1>ID Card Maker</h1>
+
+    <label>Company name
+      <input id="company" value="Natata Construction" />
+    </label>
+    <label>Brand color
+      <input id="color" type="color" value="#0f766e" />
+    </label>
+    <label>Company logo
+      <input id="logo" type="file" accept="image/*" />
+    </label>
+    <label>Return address
+      <textarea id="address" rows="2">12 Example Road, Kaduna, Nigeria</textarea>
+    </label>
+    <label>Phone
+      <input id="phone" value="+234 800 000 0000" />
+    </label>
+
+    <hr />
+    <h2>Employee</h2>
+    <label>Full name
+      <input id="name" value="Amina Yusuf" />
+    </label>
+    <label>Role
+      <input id="role" value="Site Engineer" />
+    </label>
+    <label>ID number
+      <input id="empId" value="NAT-0042" />
+    </label>
+    <label>Photo
+      <input id="photo" type="file" accept="image/*" />
+    </label>
+
+    <button id="addBtn">Add card to sheet</button>
+    <button id="clearBtn" class="secondary">Clear sheet</button>
+    <button id="printBtn" class="secondary">Print / Save PDF</button>
+  </aside>
+
+  <main>
+    <section class="no-print">
+      <h2>Live preview</h2>
+      <div id="preview" class="pair"></div>
+    </section>
+
+    <section>
+      <h2 class="no-print">Print sheet</h2>
+      <div id="sheet" class="sheet"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
