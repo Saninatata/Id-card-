@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.panel {
+  width: 300px;
+  padding: 20px;
+  background: #fff;
+  border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+.panel h1 { font-size: 20px; margin: 0 0 16px; }
+.panel h2 { font-size: 15px; margin: 8px 0; }
+.panel label { display: block; font-size: 12px; margin-bottom: 10px; color: #475569; }
+.panel input, .panel textarea {
+  width: 100%; margin-top: 4px; padding: 7px;
+  border: 1px solid #cbd5e1; border-radius: 6px; font: inherit;
+}
+.panel input[type="color"] { height: 36px; padding: 2px; }
+.panel button {
+  width: 100%; padding: 10px; margin-top: 8px;
+  background: #0f766e; color: #fff; border: 0;
+  border-radius: 6px; font-weight: 600; cursor: pointer;
+}
+.panel button.secondary { background: #334155; }
+
+main { flex: 1; padding: 24px; }
+main h2 { font-size: 16px; }
+
+.pair { display: flex; gap: 24px; flex-wrap: wrap; }
+.sheet { display: flex; flex-wrap: wrap; gap: 8mm; }
+
+/* ---------- CARD (CR80 portrait: 54mm x 86mm) ---------- */
+.card {
+  width: 54mm;
+  height: 86mm;
+  background: #fff;
+  border-radius: 3mm;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.card .logo {
+  height: 11mm;
+  margin-top: 4mm;
+  display: flex; align-items: center; justify-content: center;
+}
+.card .logo img { max-height: 11mm; max-width: 40mm; object-fit: contain; }
+
+.card .photo {
+  width: 30mm; height: 30mm;
+  margin-top: 4mm;
+  border-radius: 3mm;
+  background: #e2e8f0;
+  object-fit: cover;
+}
+
+.card .name { margin-top: 4mm; font-size: 14pt; font-weight: 800; padding: 0 3mm; line-height: 1.1; }
+.card .role { margin-top: 1mm; font-size: 9pt; color: #475569; }
+.card .id   { margin-top: 1.5mm; font-size: 8pt; font-weight: 700; letter-spacing: .5px; }
+
+.card .band {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 9mm;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 7pt; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase;
+}
+
+/* back */
+.card.back { justify-content: center; }
+.card.back .qr { margin-top: 2mm; }
+.card.back .qr img, .card.back .qr canvas { width: 30mm !important; height: 30mm !important; }
+.card.back .found { margin-top: 6mm; font-size: 7pt; color: #475569; }
+.card.back .addr  { margin-top: 1mm; font-size: 7.5pt; font-weight: 600; padding: 0 5mm; white-space: pre-line; }
+.card.back .phone { margin-top: 1mm; font-size: 7.5pt; }
+.card.back .band  { height: 4mm; }
+
+/* ---------- PRINT ---------- */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; display: block; }
+  .no-print { display: none !important; }
+  main { padding: 0; }
+  .card { box-shadow: none; border: 0.2mm solid #cbd5e1; }
+  .sheet { gap: 4mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
